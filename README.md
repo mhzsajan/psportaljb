@@ -1,6 +1,7 @@
 # psportaljb — Android 15 on your PlayStation Portal
 
 ![PlayStation Portal running Android 15](assets/psportal-android15.jpg)
+*Photo: [@Y2JINGX](https://x.com/Y2JINGX) — Q-HEN Android 15 on PlayStation Portal, via [X post](https://x.com/Y2JINGX/status/2138076692040266117)*
 
 Turn a PlayStation Portal into a full **Android 15** handheld — real
 Android apps, Play Store, Moonlight/Steam Link/Chiaki streaming, PSP
