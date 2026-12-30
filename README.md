@@ -60,6 +60,19 @@ once the exploit proxy is intercepting it. If your Portal is already set up
 
 ---
 
+## No Linux computer? Use the Windows/Mac kit
+
+No Docker build and no Linux required: the [`kit/`](kit/) folder contains a
+pure-Python jailbreak server (adapted `pspp_server.py`, per-product manifest
+selection, auto-minted eMudhra leaf certificate), fetch/run scripts for
+Windows and macOS/Linux, the `qhen_unlock` binary, and a beginner walkthrough
+in [`kit/NO-LINUX-GUIDE.md`](kit/NO-LINUX-GUIDE.md). The flow uses a
+**prebuilt GSI** from this repo's [Releases](https://github.com/mhzsajan/psportaljb/releases)
+instead of building it locally:
+
+Windows: `kit\fetch-tools.ps1` → `kit\run.ps1` (as Administrator) → Portal
+manual DNS = your PC → Jailbreak → unlock → recovery sideload.
+
 ## 1. Build Q-HEN (Docker, recommended)
 
 ```sh
@@ -383,6 +396,9 @@ adb shell am start -a android.intent.action.VIEW \
 
 ## Roadmap
 
+- [x] No-Linux kit (`kit/`): Python server for Windows/Mac, auto-minted
+      certs, per-product manifest, fetch/run scripts (see
+      [`kit/NO-LINUX-GUIDE.md`](kit/NO-LINUX-GUIDE.md))
 - [ ] Prebuilt release zip (binaries + staged assets + manifest patch) —
       no Docker build needed
 - [ ] One-command host scripts (AP/proxy launcher with firewall rules)

@@ -1,0 +1,9 @@
+# Generated at runtime by the no-Linux kit (minted on first run)
+kit/server/certs/*.pem
+kit/server/certs/*.srl
+kit/server/run/
+# Downloaded tools
+kit/tools/
+kit/.venv/
+__pycache__/
+*.pyc
