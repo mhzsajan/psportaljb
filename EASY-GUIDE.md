@@ -361,6 +361,34 @@ Note: the Portal's built-in **PlayStation Link** is wireless *audio*
 
 ---
 
+## Bonus B — Recommended apps to install
+
+These are the apps most Q-HEN Portals in photos/communities have. Your
+Portal already comes with Chrome, Files, Play Store and Settings.
+
+| App | What it does | How to get it |
+|---|---|---|
+| **Moonlight** | Stream games from your PC | Ask us to install it for you, or download `app-nonRoot-release.apk` from GitHub `moonlight-stream/moonlight-android` |
+| **PPSSPP** | Play PSP games | Ask us, or download from F-Droid (`org.ppsspp.ppsspp`) |
+| **Steam Link** | Stream Steam games from your PC | **Play Store only** — search "Steam Link" in the Play Store app on the Portal and tap Install |
+| **YouTube** | Watch videos | **Play Store only** — search "YouTube" in the Play Store and tap Install |
+
+To install an downloaded `.apk` file from your computer (needs the
+wireless-debugging connection from Step 13):
+
+```sh
+adb connect <PORTAL-IP>:<port-from-wireless-debugging-screen>
+adb install -r <file>.apk
+# "You should see: Success"
+```
+
+> Two traps: (1) the **pairing port** (in the "Pair device with pairing
+> code" popup) is **not** the connection port — read the IP:port from the
+> top of the main Wireless debugging screen; (2) that port **changes**
+> when you switch Wi-Fi networks, so read it again after reconnecting.
+
+---
+
 ## If something goes wrong
 
 | What you see | What to do |

@@ -344,6 +344,30 @@ PULSE Explore/Elite) is audio-only — it doesn't stream gameplay.
 
 ---
 
+## 14. Recommended apps
+
+A good first app set (as seen on community Q-HEN Portals):
+
+| App | What it's for | Source | Install |
+|---|---|---|---|
+| **Chiaki** | Stream your PS5 (incl. jailbroken, LAN pairing) | F-Droid `com.metallic.chiaki` 2.2.0 | `adb install chiaki_2.2.0.apk` |
+| **Moonlight** | Stream your PC (Sunshine/Moonlight-host) | GitHub `moonlight-stream/moonlight-android` (e.g. v12.2 `app-nonRoot-release.apk`) | `adb install moonlight.apk` |
+| **PPSSPP** | PSP emulator | F-Droid `org.ppsspp.ppsspp` | `adb install ppsspp.apk` |
+| **Steam Link** | Stream Steam games from your PC | Play Store only (no official direct APK) | Open `market://details?id=com.valvesoftware.steamlink` on the Portal, tap Install |
+| **YouTube** | Video | Play Store only | Open `market://details?id=com.google.android.youtube`, tap Install |
+| Chrome / Files / Play Store / Settings | Stock GMS GSI apps | Preinstalled in the GMS GSI build | — |
+
+Install over wireless ADB (Step 12 pairing first — remember the
+**pairing port ≠ connect port**, and re-read the connect IP:port from the
+main Wireless debugging screen after any network switch):
+
+```sh
+adb connect <PORTAL_IP>:<connect-port>
+adb install -r moonlight.apk ppsspp.apk chiaki_2.2.0.apk   # one at a time as needed
+adb shell am start -a android.intent.action.VIEW \
+  -d "market://details?id=com.valvesoftware.steamlink"     # then tap Install on-device
+```
+
 ## Troubleshooting
 
 | Symptom | Cause / fix |
