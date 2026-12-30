@@ -251,13 +251,44 @@ adb sideload PS_Portal_remote_player_8.0.0_gsi.zip
 
 Then **Reboot system now** in recovery. First Android boot takes minutes.
 
-### 12. First boot, Wi-Fi, wireless ADB
+> 🔐 **Losing root / recovering the Portal:** root is `adb root` (works because the
+> GSI sets `ro.debuggable=1`) and is lost on reboot. Re-gain it, and how to recover
+> if Android won't boot (recovery sideload), is documented in
+> [docs/ROOT-AND-RECOVERY.md](docs/ROOT-AND-RECOVERY.md) — helper:
+> `./kit/root-check.sh`.
+
+### 12. First boot, Wi-Fi, wireless ADB, and USB ADB
 
 Finish Android setup, then join your normal Wi-Fi — safe now (the Sony
 updater is gone). For wireless debugging: **pairing port ≠ connect port**.
 Pair with the dialog's code+port first, then read the fresh connect
 IP:port from the main Wireless debugging screen (it rotates on network
 switches; mDNS may not cross your AP — just read it off the Portal).
+
+**USB ADB gotcha (not a bug — by design):** with the Portal plugged into
+a PC over USB-C and USB debugging enabled, the PC still won't see the
+device at first. The Portal's USB-C port is in **USB host mode** by
+default (`sys.qhen.usb_device_mode=0`) because the built-in DualSense
+controls and the PlayStation Link adapter sit behind the same USB-C mux
+hub. To make the PC see the Portal:
+
+1. Pull down **Quick Settings** on the Portal
+2. Find the **“USB Hub”** tile (subtitle **“DualSense”**) and tap it once
+   → subtitle changes to **“USB-C”** (`sys.qhen.usb_device_mode=1`)
+3. The PC now enumerates the Portal as `18d1:4e11` and `adb devices` shows
+   e.g. `37f4ac6  device  product:bengal_515 model:PlayStation_Portal`;
+   `adb root` then works (`restarting adbd as root` → `uid=0`, context
+   `u:r:su:s0`)
+
+Why: Q-HEN's `UsbModeTileService.java` says the tile toggles the internal
+USB hub between *DualSense mode* (built-in DualSense + PS Link active)
+and *USB-C mode* (USB-C peripheral ADB/MTP active). In USB-C mode the
+built-in controller/PS Link hub is powered off — switch the tile back to
+**DualSense** to use the built-in controls again. Recovery stage is
+different: `install-ios.bin`/sideload exposes USB-ADB directly without
+this toggle.
+
+### 13. Recommended apps
 
 ### 13. Recommended apps
 
