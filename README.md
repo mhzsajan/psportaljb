@@ -2,6 +2,10 @@
 
 ![PlayStation Portal running Android 15](assets/psportal-android15.jpg)
 
+> 🆕 **New to this? Start with the plain-language
+> [Beginner/Easy Guide](EASY-GUIDE.md)** — click-by-click steps a normal
+> user can follow, with a check at every stage.
+
 Turn a PlayStation Portal into a full **Android 15** handheld using
 **[Q-HEN](https://github.com/TheOfficialFloW/Q-HEN)** by
 [TheOfficialFloW](https://github.com/TheOfficialFloW), on top of the
