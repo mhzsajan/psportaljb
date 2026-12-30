@@ -290,8 +290,6 @@ this toggle.
 
 ### 13. Recommended apps
 
-### 13. Recommended apps
-
 | App | For | Source |
 |---|---|---|
 | **Chiaki** | PS5 streaming (incl. jailbroken, LAN) | F-Droid `com.metallic.chiaki` |
