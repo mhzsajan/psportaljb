@@ -398,6 +398,7 @@ adb install -r <file>.apk
 | `adb root` refused / `uid=2000` | Out-of-date exploit copy — redo Step 4 with a fresh download, reboot Portal, tap Jailbreak again |
 | Jailbreak page freezes | Normal — look for `SHELL_OK` in the server window (Step 7) |
 | `adb sideload` says "device offline" | Sideload only works over **USB in recovery** — plug the cable in, check `adb devices` shows `sideload`, close any other ADB windows |
+| Android is running but USB to PC isn't detected (`adb devices` empty, `lsusb` has no Sony/Google device) | The Portal's USB-C port is in **USB host mode** by default. On the Portal: open Quick Settings, tap the **“USB Hub”** tile (it says **DualSense**) so it changes to **USB-C**. The PC then sees it as `18d1:4e11` and `adb devices` shows `product:bengal_515 model:PlayStation_Portal`; `adb root` works too. Tapping the tile back to DualSense re-enables the built-in controller/PS Link audio. |
 | Buttons dead on a Sony error screen | The screen froze — hold Power ~10 seconds to force-off, wait 10 s, turn back on. **Don't factory-reset** to escape — reboot is enough |
 | Anything else | Stop. Copy the exact message (and a phone photo helps). Don't keep tapping — most failures here are fixed by redoing one step, not by pressing buttons at random |
 
