@@ -1,0 +1,14 @@
+diff --git a/host/qhen_serve/src/mitm.rs b/host/qhen_serve/src/mitm.rs
+index 0763a88..058416a 100644
+--- a/host/qhen_serve/src/mitm.rs
++++ b/host/qhen_serve/src/mitm.rs
+@@ -304,6 +304,9 @@ pub fn build_map_remote_rules(hosts: &[&str], local_port: u16, signin: SigninMod
+     };
+     let base = format!("http://127.0.0.1:{local_port}");
+     let mut rules = vec![
++        format!(
++            r"#(?i)^https?://dwc\.dl\.playstation\.net(/[^?//][^?]*?/info/info\.json(?:\?.*)?)$#{base}/info.json"
++        ),
+         format!(r"#(?i)^https?://({routed_re})(/_report(?:\?.*)?)$#{base}\2"),
+         format!(
+             r"@(?i)^https?://{exclude_pup_re}({routed_re})(/[^?#]+\.(?:js|mjs|wasm|json|css|bin|so|png|webp|svg|ico|txt)(?:\?.*)?)$@{base}\2"
